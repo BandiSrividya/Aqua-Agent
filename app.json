@@ -1,0 +1,15 @@
+{
+  "name": "AquaAgent",
+  "description": "AI-Powered Analysis of Improved Drinking Water Access in India using IBM WatsonX",
+  "version": "1.0.0",
+  "platform": "IBM WatsonX Orchestrate",
+  "orchestrationID": "639c6ebb9db04aa4bb3670bd97e0582e_e767eadc-681b-4b34-b312-74557f9a3945",
+  "hostURL": "https://au-syd.watson-orchestrate.cloud.ibm.com",
+  "deploymentPlatform": "ibmcloud",
+  "agentId": "050a6ee0-63fa-465d-81d2-9816ea976928",
+  "dataset": "MIS 78th Round - AI Kosh Government of India",
+  "technology": "IBM Cloud Agentic Lab with IBM Granite Models",
+  "sdgGoal": "SDG Goal 6 - Clean Water and Sanitation",
+  "author": "Bandi Srividya",
+  "internship": "Edunet Foundation AI Internship"
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AquaAgent — Drinking Water Access Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'Inter',sans-serif;background:#f0f7ff;color:#1e3a5f;}
+    header{background:linear-gradient(135deg,#1e40af,#0369a1);color:white;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;}
+    header h1{font-size:1.8rem;font-weight:700;}
+    header p{font-size:0.9rem;opacity:0.85;margin-top:0.2rem;}
+    .badge{background:rgba(255,255,255,0.2);padding:0.3rem 0.8rem;border-radius:20px;font-size:0.75rem;font-weight:600;}
+    .stats{display:flex;gap:1.5rem;padding:1.2rem 2rem;background:white;border-bottom:1px solid #e2e8f0;flex-wrap:wrap;}
+    .stat{text-align:center;}
+    .stat strong{display:block;font-size:1.4rem;font-weight:700;color:#1e40af;}
+    .stat span{font-size:0.78rem;color:#64748b;}
+    .main{display:grid;grid-template-columns:1fr 400px;height:calc(100vh - 130px);}
+    .info{padding:2rem;overflow-y:auto;}
+    .info h2{font-size:1.2rem;font-weight:700;color:#1e40af;margin-bottom:1rem;}
+    .card{background:white;border-radius:12px;padding:1.2rem;margin-bottom:1rem;border:1px solid #e2e8f0;box-shadow:0 1px 4px rgba(0,0,0,0.05);}
+    .card h3{font-size:0.95rem;font-weight:600;color:#1e3a5f;margin-bottom:0.6rem;}
+    table{width:100%;border-collapse:collapse;font-size:0.85rem;}
+    th{background:#f8fafc;padding:0.6rem 0.8rem;text-align:left;color:#64748b;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.5px;}
+    td{padding:0.6rem 0.8rem;border-bottom:1px solid #f1f5f9;}
+    tr:hover td{background:#f8fafc;}
+    .bar{height:6px;background:#e2e8f0;border-radius:3px;margin-top:3px;}
+    .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#1e40af,#0369a1);}
+    .tag{display:inline-block;padding:0.15rem 0.5rem;border-radius:10px;font-size:0.72rem;font-weight:600;}
+    .rural{background:#d1fae5;color:#065f46;}
+    .urban{background:#dbeafe;color:#1e40af;}
+    .all{background:#fef3c7;color:#92400e;}
+    .agent-panel{background:white;border-left:1px solid #e2e8f0;display:flex;flex-direction:column;}
+    .agent-header{background:linear-gradient(135deg,#1e40af,#0369a1);color:white;padding:1rem 1.2rem;display:flex;align-items:center;gap:0.8rem;}
+    .dot{width:10px;height:10px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+    #root{flex:1;overflow:hidden;}
+    .agent-panel{display:flex;flex-direction:column;height:100%;}
+    #root iframe{width:100%;height:100%;border:none;}
+    .sdg{background:linear-gradient(135deg,#0369a1,#0284c7);color:white;border-radius:10px;padding:1rem;margin-top:0.5rem;}
+    .sdg h4{font-size:0.9rem;font-weight:700;margin-bottom:0.3rem;}
+    .sdg p{font-size:0.78rem;opacity:0.9;line-height:1.5;}
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>💧 AquaAgent</h1>
+    <p>AI-Powered Drinking Water Access Analyzer — IBM WatsonX</p>
+  </div>
+  <div class="badge">MIS 78th Round · SDG Goal 6</div>
+</header>
+
+<div class="stats">
+  <div class="stat"><strong>36</strong><span>States & UTs</span></div>
+  <div class="stat"><strong>78th</strong><span>MIS Round</span></div>
+  <div class="stat"><strong>SDG 6</strong><span>Clean Water</span></div>
+  <div class="stat"><strong>IBM</strong><span>WatsonX AI</span></div>
+</div>
+
+<div class="main">
+  <div class="info">
+    <h2>📊 State-wise Water Access Data</h2>
+    <div class="card">
+      <h3>Improved Source of Drinking Water (%)</h3>
+      <table>
+        <thead><tr><th>State</th><th>Sector</th><th>Access %</th><th>Coverage</th></tr></thead>
+        <tbody>
+          <tr><td>Assam</td><td><span class="tag rural">Rural</span></td><td>90.8%</td><td><div class="bar"><div class="fill" style="width:90.8%"></div></div></td></tr>
+          <tr><td>Assam</td><td><span class="tag urban">Urban</span></td><td>97.8%</td><td><div class="bar"><div class="fill" style="width:97.8%"></div></div></td></tr>
+          <tr><td>Bihar</td><td><span class="tag rural">Rural</span></td><td>99.2%</td><td><div class="bar"><div class="fill" style="width:99.2%"></div></div></td></tr>
+          <tr><td>Bihar</td><td><span class="tag urban">Urban</span></td><td>99.9%</td><td><div class="bar"><div class="fill" style="width:99.9%"></div></div></td></tr>
+          <tr><td>Chhattisgarh</td><td><span class="tag rural">Rural</span></td><td>94.8%</td><td><div class="bar"><div class="fill" style="width:94.8%"></div></div></td></tr>
+          <tr><td>Chhattisgarh</td><td><span class="tag urban">Urban</span></td><td>99.8%</td><td><div class="bar"><div class="fill" style="width:99.8%"></div></div></td></tr>
+          <tr><td>Kerala</td><td><span class="tag rural">Rural</span></td><td>98.2%</td><td><div class="bar"><div class="fill" style="width:98.2%"></div></div></td></tr>
+          <tr><td>Kerala</td><td><span class="tag urban">Urban</span></td><td>99.5%</td><td><div class="bar"><div class="fill" style="width:99.5%"></div></div></td></tr>
+          <tr><td>Telangana</td><td><span class="tag rural">Rural</span></td><td>95.3%</td><td><div class="bar"><div class="fill" style="width:95.3%"></div></div></td></tr>
+          <tr><td>Telangana</td><td><span class="tag urban">Urban</span></td><td>98.9%</td><td><div class="bar"><div class="fill" style="width:98.9%"></div></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sdg">
+      <h4>🎯 SDG Goal 6 — Clean Water & Sanitation</h4>
+      <p>AquaAgent supports India's progress toward ensuring availability and sustainable management of clean water for all by 2030.</p>
+    </div>
+  </div>
+
+  <div class="agent-panel">
+    <div class="agent-header">
+      <div class="dot"></div>
+      <div>
+        <strong style="font-size:1rem;">AquaAgent</strong>
+        <div style="font-size:0.75rem;opacity:0.85;">Powered by IBM WatsonX Orchestrate</div>
+      </div>
+    </div>
+    <div id="root" style="flex:1;"></div>
+  </div>
+</div>
+
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "639c6ebb9db04aa4bb3670bd97e0582e_e767eadc-681b-4b34-b312-74557f9a3945",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/639c6ebb9db04aa4bb3670bd97e0582e:e767eadc-681b-4b34-b312-74557f9a3945::",
+    chatOptions: {
+      agentId: "050a6ee0-63fa-465d-81d2-9816ea976928"
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+      wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);
+</script>
+</body>
+</html>
